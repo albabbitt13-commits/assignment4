@@ -1,66 +1,59 @@
-"""
-Problem 1: Duplicate Tracker
-
-You are given a collection of product IDs. Some IDs may appear more than once.
-Write a function that returns True if any duplicates are found, and False otherwise.
-
-Example:
-Input: [10, 20, 30, 20, 40]
-Output: True
-
-Input: [1, 2, 3, 4, 5]
-Output: False
-"""
+# Problem 1: Duplicate Tracker
+# Data Structure Used: Set
+# A set is good here because it does not allow duplicates and has fast lookup time.
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    seen = set()
+    for item in product_ids:
+        if item in seen:
+            return True
+        seen.add(item)
+    return False
 
 
-"""
-Problem 2: Order Manager
-
-You need to maintain a list of tasks in the order they were added, and support removing tasks from the front.
-Implement a class that supports add_task(task) and remove_oldest_task().
-
-Example:
-task_queue = TaskQueue()
-task_queue.add_task("Email follow-up")
-task_queue.add_task("Code review")
-task_queue.remove_oldest_task() → "Email follow-up"
-"""
+# Problem 2: Order Manager
+# Data Structure Used: Queue (implemented using a list)
+# A queue works because tasks are added to the end and removed from the front.
 
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.queue = []
 
     def add_task(self, task):
-        pass
+        self.queue.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if len(self.queue) == 0:
+            return None
+        return self.queue.pop(0)
 
 
-"""
-Problem 3: Unique Value Counter
+# Problem 3: Unique Value Counter
+# Data Structure Used: Set
+# A set automatically tracks unique values and makes counting easy.
 
-You receive a stream of integer values. At any point, you should be able to return the number of unique values seen so far.
+class UniqueTracker:
+    def __init__(self):
+        self.values = set()
 
-Example:
+    def add(self, value):
+        self.values.add(value)
+
+    def get_unique_count(self):
+        return len(self.values)
+
+
+# -------- TESTS --------
+print(has_duplicates([10, 20, 30, 20, 40]))  # True
+print(has_duplicates([1, 2, 3, 4, 5]))       # False
+
+task_queue = TaskQueue()
+task_queue.add_task("Email follow-up")
+task_queue.add_task("Code review")
+print(task_queue.remove_oldest_task())       # Email follow-up
+
 tracker = UniqueTracker()
 tracker.add(10)
 tracker.add(20)
 tracker.add(10)
-tracker.get_unique_count() → 2
-"""
-
-class UniqueTracker:
-    def __init__(self):
-        pass
-
-    def add(self, value):
-        pass
-
-    def get_unique_count(self):
-        pass
+print(tracker.get_unique_count())            # 2
